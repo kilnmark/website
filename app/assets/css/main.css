@@ -1,0 +1,279 @@
+@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource-variable/ibm-plex-sans/wght-italic.css';
+@import '@fontsource/space-mono/400.css';
+@import '@fontsource/space-mono/700.css';
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+/* One family for headings and body; Space Mono only for code and terminal. */
+@theme {
+  --font-display: 'IBM Plex Sans Variable', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans Variable', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+}
+
+/* Kilnmark tokens, derived from the Thought Reactor design system.
+ * Same warm stone surfaces, engraved seams and soft gradients; the ember
+ * palette is swapped for a celadon-to-copper glaze (what a kiln fires onto
+ * a pot). Ember survives only as kiln glow behind the seal.
+ */
+:root,
+.dark {
+  --ui-bg: var(--color-stone-950);
+  --ui-bg-muted: color-mix(in oklab, var(--color-stone-900) 70%, var(--color-stone-950));
+  --ui-bg-elevated: var(--color-stone-900);
+  --ui-bg-accented: var(--color-stone-800);
+  --ui-border: color-mix(in oklab, var(--color-stone-800) 75%, transparent);
+  --ui-border-muted: color-mix(in oklab, var(--color-stone-800) 45%, transparent);
+  --ui-border-accented: var(--color-stone-700);
+  --ui-primary: var(--color-teal-400);
+  --ui-text-highlighted: var(--color-stone-50);
+  --ui-text: var(--color-stone-200);
+  --ui-text-toned: var(--color-stone-300);
+  --ui-text-muted: var(--color-stone-400);
+  --ui-text-dimmed: var(--color-stone-500);
+
+  --km-glaze-light: #4fd1bd;
+  --km-glaze-mid: #12a08e;
+  --km-glaze-deep: #0a5c55;
+  --km-glaze-ink: #042f2b; /* text on glaze */
+  --km-ember: #da4917;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  background-color: var(--color-stone-950);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-stone-950);
+  color: var(--ui-text);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* In the base layer so utilities (font-*, leading-*, tracking-*) can
+ * override it; unlayered rules beat every Tailwind layer. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-variant-ligatures: none; /* keep ==> as typed */
+  }
+}
+
+::selection {
+  background: color-mix(in oklab, var(--km-glaze-mid) 40%, transparent);
+  color: var(--color-teal-50);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-teal-400);
+  outline-offset: 3px;
+  border-radius: 0.375rem;
+}
+
+/* --- Engraved seams ------------------------------------------------------ */
+
+.km-groove {
+  position: relative;
+}
+
+.km-groove::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72) 0 50%, rgba(255, 255, 255, 0.06) 50% 100%);
+  pointer-events: none;
+}
+
+.km-divider {
+  height: 2px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.62) 0 50%, rgba(255, 255, 255, 0.055) 50% 100%);
+}
+
+/* --- Top glaze bar & header texture ------------------------------------- */
+
+.km-top-bar {
+  background: linear-gradient(90deg, var(--km-glaze-light) 0%, var(--km-glaze-mid) 52%, var(--km-glaze-deep) 100%);
+}
+
+/* A faint dot grid behind the header and hero, fading out under the glaze
+ * wash. Static on purpose: texture, not decoration. */
+.km-top-pattern {
+  overflow: hidden;
+  mask-image: radial-gradient(ellipse 80% 70% at 30% 0%, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 30% 0%, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 85%);
+}
+
+.km-top-pattern::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at center, color-mix(in oklab, var(--km-glaze-light) 32%, transparent) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.km-hero-wash {
+  background:
+    radial-gradient(ellipse 70% 60% at 22% 0%, color-mix(in oklab, var(--km-glaze-mid) 20%, transparent), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 80% 30%, color-mix(in oklab, var(--km-glaze-deep) 22%, transparent), transparent 72%);
+}
+
+.km-header-feather {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  bottom: -2.75rem;
+  z-index: -10;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-stone-950) 92%, transparent) 0%,
+    color-mix(in oklab, var(--color-stone-950) 72%, transparent) 52%,
+    transparent 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 100%);
+}
+
+/* --- Surfaces ------------------------------------------------------------ */
+
+.km-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--km-glaze-mid) 10%, var(--color-stone-900)) 0%,
+    var(--color-stone-900) 40%,
+    color-mix(in oklab, var(--color-stone-950) 45%, var(--color-stone-900)) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 12px 32px -18px rgba(0, 0, 0, 0.78);
+}
+
+.km-icon-surface {
+  background: linear-gradient(160deg, color-mix(in oklab, var(--km-glaze-mid) 14%, var(--color-stone-950)), var(--color-stone-950));
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.km-band {
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 15%, color-mix(in oklab, var(--km-glaze-deep) 14%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in oklab, var(--color-stone-900) 50%, var(--color-stone-950)) 0%, var(--color-stone-950) 100%);
+}
+
+.km-callout {
+  background: linear-gradient(
+    115deg,
+    color-mix(in oklab, var(--km-glaze-deep) 22%, var(--color-stone-900)) 0%,
+    color-mix(in oklab, var(--color-stone-900) 88%, var(--color-stone-950)) 48%,
+    color-mix(in oklab, var(--color-stone-950) 65%, var(--color-stone-900)) 100%
+  );
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--km-glaze-mid) 30%, rgba(255, 255, 255, 0.05)), 0 8px 24px -16px rgba(0, 0, 0, 0.72);
+}
+
+.km-footer-surface {
+  background: linear-gradient(180deg, var(--color-stone-950) 0%, color-mix(in oklab, var(--km-glaze-deep) 18%, var(--color-stone-950)) 100%);
+}
+
+/* Vertical glaze bar marking list items */
+.km-pillar-bar {
+  width: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, var(--km-glaze-light) 0%, var(--km-glaze-mid) 55%, color-mix(in oklab, var(--km-glaze-deep) 45%, transparent) 100%);
+}
+
+/* --- Glaze buttons --------------------------------------------------------
+ * Dark ink on the glaze rather than white: white fails contrast on the light
+ * end of the gradient, and the pressed-in ink reads like a stamped mark.
+ */
+.km-btn-primary {
+  color: var(--km-glaze-ink) !important;
+  background: linear-gradient(135deg, var(--km-glaze-light) 0%, var(--km-glaze-mid) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 18px -8px color-mix(in oklab, var(--km-glaze-mid) 60%, transparent);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.km-btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 22px -8px color-mix(in oklab, var(--km-glaze-mid) 75%, transparent);
+}
+
+.km-btn-secondary {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-stone-800) 92%, var(--color-stone-700)) 0%,
+    color-mix(in oklab, var(--color-stone-900) 85%, var(--color-stone-800)) 100%
+  ) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.78), 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.km-btn-secondary:hover {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--km-glaze-mid) 16%, var(--color-stone-800)) 0%, var(--color-stone-800) 100%) !important;
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--km-glaze-light) 30%, rgba(255, 255, 255, 0.08));
+}
+
+/* --- Terminal & code ------------------------------------------------------ */
+
+.km-terminal {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-stone-900) 60%, #000) 0%, color-mix(in oklab, var(--color-stone-950) 80%, #000) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px color-mix(in oklab, var(--color-stone-800) 70%, transparent),
+    0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+
+.km-code {
+  background: color-mix(in oklab, var(--color-stone-950) 70%, #000);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* --- The one orchestrated moment: the firing ------------------------------
+ * Terminal lines appear in order, then the seal stamps down onto the result.
+ * Everything is fully visible when motion is reduced.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .km-fire-line {
+    opacity: 0;
+    animation: km-line-in 260ms ease-out forwards;
+    animation-delay: calc(var(--i) * 260ms + 300ms);
+  }
+
+  .km-seal-stamp {
+    opacity: 0;
+    transform: scale(1.35) rotate(-14deg);
+    animation: km-stamp 420ms cubic-bezier(0.2, 0.9, 0.25, 1.25) forwards;
+    animation-delay: var(--stamp-delay, 2.6s);
+  }
+}
+
+@keyframes km-line-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes km-stamp {
+  0% { opacity: 0; transform: scale(1.35) rotate(-14deg); }
+  70% { opacity: 1; transform: scale(0.96) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-9deg); }
+}
