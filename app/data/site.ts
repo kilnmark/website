@@ -4,6 +4,7 @@ const repo = 'https://github.com/kilnmark/kilnmark'
 
 export const links = {
   github: repo,
+  releases: `${repo}/releases/latest`,
   license: `${repo}/blob/main/LICENSE`,
   contributing: `${repo}/blob/main/CONTRIBUTING.md`,
   trademarks: `${repo}/blob/main/TRADEMARKS.md`
@@ -150,8 +151,9 @@ export const roadmap = {
 
 export const install = {
   title: 'Try it on a repo',
-  description: 'You need Go 1.25 or later, git, and an SSH key. Prebuilt binaries are coming.',
+  description: 'You need git and an SSH key. Install with Go 1.25 or later, or download a binary for Linux, macOS or Windows.',
   command: 'go install kilnmark.dev/kilnmark/cmd/kilnmark@latest',
+  download: 'Download a release',
   steps: [
     { command: 'kilnmark init', description: 'Adds kilnmark.yaml and trusts your SSH signing key.' },
     { command: 'kilnmark prove', description: 'Runs your checks and records proofs for the ones that pass.' },

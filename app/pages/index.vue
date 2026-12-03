@@ -250,6 +250,17 @@ import { hero, how, install, links, principles, problem, roadmap } from '~/data/
               </div>
               <div class="min-w-0 lg:col-span-8">
                 <CopyCommand :command="install.command" />
+                <UButton
+                  :to="links.releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  color="neutral"
+                  variant="subtle"
+                  icon="i-lucide-download"
+                  class="mt-4"
+                >
+                  {{ install.download }}
+                </UButton>
                 <div
                   class="km-divider my-8"
                   aria-hidden="true"
